@@ -1,0 +1,45 @@
+ตาราง User
+user_id
+username
+email
+password
+phone
+address
+profile_img
+
+ตาราง Trips
+trip_id (PK): ID ทริป
+trip_name
+start_date
+end_date
+location
+province
+trip_image
+invite_code: รหัสสำหรับ Join ทริป (ใช้สร้าง QR Code/Link)
+creator_id (FK): ID ผู้สร้างทริป (Users.user_id)
+
+ตาราง Trip_Members
+membership_id (PK)
+trip_id (FK)
+user_id (FK)
+role: บทบาท (เช่น 'owner', 'member')
+total_paid: ยอดจ่ายสะสม (฿)
+total_debt: ยอดค้างชำระ (฿)
+payment_status: สถานะการจ่าย ('ครบแล้ว', 'ค้างชำระ')
+
+ตาราง Expenses (รายการค่าใช้จ่าย)
+expense_id (PK)
+trip_id (FK)
+description: คำอธิบาย (เช่น ค่าอาหารเย็นมื้อแรก)
+amount: จำนวนเงินรวม (บาท)
+split_type: รูปแบบการหาร (หารเท่ากัน, หรือระบุจำนวนคน)
+total_people: จำนวนคนที่หารในมื้อนั้น
+payer_id (FK): ใครเป็นคนสำรองจ่าย (Users.user_id)
+category: ประเภท (ที่พัก, เดินทาง, อาหาร, อื่นๆ)
+created_at: วันเวลาที่บันทึก
+
+ตาราง Expense_Splits (รายละเอียดการหาร)
+split_id (PK)
+expense_id (FK)
+user_id (FK): สมาชิกที่ต้องร่วมหาร
+amount_owed: จำนวนเงินที่สมาชิกคนนี้ต้องรับผิดชอบ
